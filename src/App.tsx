@@ -3,7 +3,14 @@
 // CP1 หน้าจอนิ่ง (ยังไม่มี state)
 //   - const items = loadItems();
 //   - ใส่ <EquipmentList items={items} />
+
 //   - แสดงบรรทัดสรุป "มีอุปกรณ์ 4 รายการ · ว่าง 2" นับที่ว่างด้วย listAvailable(items)
+
+import { EquipmentList } from "./components/EquipmentList";
+import { EquipmentRow } from "./components/EquipmentRow";
+import { loadItems } from "./data/store";
+const items = loadItems();
+
 //
 // CP2 ยืม คืน ลบ
 //   - เปลี่ยน items เป็น useState<Equipment[]>(loadItems)
@@ -28,7 +35,9 @@
 export default function App() {
   return (
     <main>
-      <h1>ระบบยืม-คืนอุปกรณ์</h1>
+      <p> มีอุปกรณ์ 4 รายการ • ว่าง 2</p>
+      <EquipmentList items={items} />
+
     </main>
   );
 }
